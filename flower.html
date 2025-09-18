@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carta Especial</title>
+<link href="https://fonts.googleapis.com/css2?family=Courier+Prime&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(to bottom, #b0a49e, #dcd2c0); /* fondo mate */
+    font-family: 'Courier Prime', monospace;
+    overflow: hidden;
+  }
+
+  #paper {
+    width: 80%;
+    max-width: 700px;
+    padding: 30px;
+    background: linear-gradient(to bottom, #fefcf5, #f3e9d2); /* papel corrugado */
+    border: 4px solid #bfae94;
+    box-shadow: 8px 8px 20px rgba(0,0,0,0.4);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  #paper::before,
+  #paper::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    width: 100%;
+    height: 8px;
+    background: repeating-linear-gradient(
+      45deg,
+      rgba(0,0,0,0.05),
+      rgba(0,0,0,0.05) 2px,
+      transparent 2px,
+      transparent 4px
+    );
+  }
+  #paper::before { top: 0; }
+  #paper::after { bottom: 0; border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; }
+
+  #title {
+    font-family: 'Courier Prime', monospace;
+    font-size: 36px;
+    color: #3a2f25;
+    text-align: center;
+    white-space: nowrap;
+    margin-bottom: 30px;
+  }
+
+  .cursor {
+    border-right: 2px solid #3a2f25;
+    animation: blink 0.7s steps(1) infinite;
+  }
+
+  @keyframes blink {
+    0%,50%,100% { border-color: #3a2f25; }
+    25%,75% { border-color: transparent; }
+  }
+
+  #letter {
+    font-family: 'Courier Prime', monospace;
+    font-size: 18px;
+    color: #3a2f25;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    width: 100%;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease, transform 1s ease;
+  }
+
+  #letter.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+</style>
+</head>
+<body onclick="start()">
+
+<div id="paper">
+  <div id="title"></div>
+
+  <div id="letter">
+Querido/a destinatario/a,
+
+Esta es una carta especial hecha con cariño. Cada palabra que lees ha sido pensada cuidadosamente para ti.
+
+Con afecto,
+Tu admirador secreto
+  </div>
+</div>
+
+<audio id="audio" src="ivana - me piensas, LUEGO EXISTO (Video Oficial) [iGy0xL0NBp8].mp3"></audio>
+
+<script>
+const titleText = "Carta Especial para Ti";
+const titleEl = document.getElementById("title");
+const letterEl = document.getElementById("letter");
+const audio = document.getElementById("audio");
+let i = 0;
+
+function start() {
+  document.body.onclick = null;
+  typeTitle();
+}
+
+function typeTitle() {
+  if (i < titleText.length) {
+    titleEl.textContent += titleText.charAt(i);
+    i++;
+    setTimeout(typeTitle, 120);
+  } else {
+    titleEl.classList.add('cursor');
+    setTimeout(() => {
+      letterEl.classList.add('show'); // transición suave
+      audio.volume = 0.5;
+      audio.play();
+    }, 500);
+  }
+}
+</script>
+
+</body>
+</html>

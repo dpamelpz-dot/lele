@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Teclado de Contraseña</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    * { padding: 0; margin: 0; box-sizing: border-box; font-family: 'Nunito', sans-serif; }
+
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #e0f7fa; /* azul verdoso claro */
+    }
+
+    .container {
+      width: 700px;
+      text-align: center;
+      padding: 40px;
+      background-color: #ffffff;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.25);
+    }
+
+    .container h2 {
+      font-size: 1.7rem;
+      margin-bottom: 10px;
+      color: #00796b; /* color que contraste con fondo */
+    }
+
+    .input-display {
+      text-align: center;
+      margin: 10px 0 20px 0;
+      font-size: 30px;
+      letter-spacing: 8px;
+    }
+
+    .keypad {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .row {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .keypad button {
+      padding: 15px 20px;
+      font-size: 20px;
+      background-color: #80deea; /* celeste */
+      border: 1px solid #004d40;
+      border-radius: 6px;
+      outline: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.1s, box-shadow 0.1s;
+      box-shadow: 0 3px #004d40;
+      color: #004d40;
+    }
+
+    .keypad button:hover {
+      background-color: #4db6ac; /* verde agua */
+      transform: scale(1.05);
+    }
+
+    .keypad button:active {
+      transform: translateY(3px);
+      box-shadow: 0 1px #004d40;
+      background-color: #66c2c2; /* más opaco */
+    }
+
+    .flash {
+      animation: flash 0.3s ease-out;
+    }
+
+    @keyframes flash {
+      0%   { box-shadow: 0 0 0px rgba(0, 255, 200, 0); }
+      50%  { box-shadow: 0 0 15px rgba(0, 255, 200, 0.8); }
+      100% { box-shadow: 0 0 0px rgba(0, 255, 200, 0); }
+    }
+
+    .space {
+      flex: 1;
+      max-width: 300px;
+      color: #80deea; /* mismo color que fondo, para ocultar texto */
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>🔒<br>Ingrese la contraseña</h2>
+    <div class="input-display" id="inputDisplay">•••••</div>
+
+    <div class="keypad">
+      <!-- Fila 1 -->
+      <div class="row">
+        <button onclick="enterDigit('Q', this)">Q</button>
+        <button onclick="enterDigit('W', this)">W</button>
+        <button onclick="enterDigit('E', this)">E</button>
+        <button onclick="enterDigit('R', this)">R</button>
+        <button onclick="enterDigit('T', this)">T</button>
+        <button onclick="enterDigit('Y', this)">Y</button>
+        <button onclick="enterDigit('U', this)">U</button>
+        <button onclick="enterDigit('I', this)">I</button>
+        <button onclick="enterDigit('O', this)">O</button>
+        <button onclick="enterDigit('P', this)">P</button>
+      </div>
+
+      <!-- Fila 2 -->
+      <div class="row">
+        <button onclick="enterDigit('A', this)">A</button>
+        <button onclick="enterDigit('S', this)">S</button>
+        <button onclick="enterDigit('D', this)">D</button>
+        <button onclick="enterDigit('F', this)">F</button>
+        <button onclick="enterDigit('G', this)">G</button>
+        <button onclick="enterDigit('H', this)">H</button>
+        <button onclick="enterDigit('J', this)">J</button>
+        <button onclick="enterDigit('K', this)">K</button>
+        <button onclick="enterDigit('L', this)">L</button>
+      </div>
+
+      <!-- Fila 3 -->
+      <div class="row">
+        <button onclick="enterDigit('Z', this)">Z</button>
+        <button onclick="enterDigit('X', this)">X</button>
+        <button onclick="enterDigit('C', this)">C</button>
+        <button onclick="enterDigit('V', this)">V</button>
+        <button onclick="enterDigit('B', this)">B</button>
+        <button onclick="enterDigit('N', this)">N</button>
+        <button onclick="enterDigit('M', this)">M</button>
+      </div>
+
+      <!-- Barra espaciadora -->
+      <div class="row">
+        <button class="space" onclick="enterDigit(' ', this)">ESPACIO</button>
+      </div>
+    </div>
+  </div>
+
+  <audio id="clickSound" src="https://www.soundjay.com/button/sounds/button-16.mp3" preload="auto"></audio>
+
+  <script>
+    const correctPassword = "PAPOI";
+    const display = document.getElementById("inputDisplay");
+    const clickSound = document.getElementById("clickSound");
+    let input = "";
+
+    function enterDigit(digit, btn) {
+      clickSound.currentTime = 0;
+      clickSound.play();
+
+      if (input.length < correctPassword.length) {
+        input += digit;
+      }
+      display.textContent = input.padEnd(correctPassword.length, "•");
+
+      btn.classList.remove("flash");
+      void btn.offsetWidth;
+      btn.classList.add("flash");
+
+      if (input.length === correctPassword.length) {
+        if (input === correctPassword) {
+          window.location.href = "flower.html";
+        } else {
+          alert("Contraseña incorrecta, intenta de nuevo");
+          input = "";
+          display.textContent = "•".repeat(correctPassword.length);
+        }
+      }
+    }
+  </script>
+</body>
+</html>
